@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Personal portfolio of Isis Gwin, a data scientist turning complex data into clear decisions.">
+  <title>Isis Gwin — Data Scientist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: #111a2e;
+      --panel-2: #151f35;
+      --text: #edf2fb;
+      --muted: #9aa8bd;
+      --line: rgba(177, 196, 224, .14);
+      --accent: #78e0c3;
+      --accent-2: #9ab7ff;
+      --mono: "DM Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+      --sans: "Space Grotesk", Inter, system-ui, sans-serif;
+      --width: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0; background:
+        radial-gradient(ellipse at 80% 0%, rgba(86, 117, 183, .15), transparent 36rem),
+        radial-gradient(ellipse at 4% 35%, rgba(58, 161, 137, .08), transparent 28rem),
+        var(--bg);
+      color: var(--text); font-family: var(--sans); line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .nav-wrap {
+      position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line);
+      background: rgba(11, 16, 32, .84); backdrop-filter: blur(18px);
+    }
+    nav {
+      width: min(var(--width), calc(100% - 48px)); min-height: 76px; margin: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: -.04em; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      color: var(--bg); background: var(--accent); font: 500 16px var(--mono);
+    }
+    .brand span:last-child { font-size: 15px; }
+    .nav-links { display: flex; align-items: center; gap: 8px; list-style: none; margin: 0; padding: 0; }
+    .nav-links > li { position: relative; }
+    .nav-link {
+      display: inline-flex; align-items: center; gap: 7px; padding: 10px 14px; border-radius: 9px;
+      color: var(--muted); font-size: 13px; font-weight: 600; transition: .2s ease;
+    }
+    .nav-link:hover, .nav-link[aria-current="page"], .nav-link[aria-expanded="true"] {
+      color: var(--text); background: rgba(255,255,255,.055);
+    }
+    .chevron { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
+    .has-dropdown:hover .chevron, .has-dropdown:focus-within .chevron, .has-dropdown.open .chevron { transform: rotate(225deg) translate(-2px,-1px); }
+    .dropdown {
+      position: absolute; top: calc(100% + 12px); right: 0; width: 260px; padding: 8px;
+      border: 1px solid var(--line); border-radius: 14px; background: #111a2e;
+      box-shadow: 0 20px 60px rgba(0,0,0,.42); opacity: 0; visibility: hidden;
+      transform: translateY(7px); transition: .18s ease;
+    }
+    .has-dropdown:hover .dropdown, .has-dropdown:focus-within .dropdown, .has-dropdown.open .dropdown {
+      opacity: 1; visibility: visible; transform: translateY(0);
+    }
+    .dropdown a { display: block; padding: 11px 12px; border-radius: 9px; }
+    .dropdown a:hover { background: rgba(255,255,255,.06); }
+    .dropdown strong { display: block; font-size: 13px; font-weight: 600; }
+    .dropdown small { color: var(--muted); font: 10px var(--mono); letter-spacing: .02em; }
+    .menu-toggle { display: none; border: 1px solid var(--line); color: var(--text); background: var(--panel); border-radius: 9px; padding: 9px 11px; font: 18px var(--mono); cursor: pointer; }
+    main { width: min(var(--width), calc(100% - 48px)); margin: auto; }
+    .hero { min-height: 610px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 60px; padding: 94px 0 82px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--accent); font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 25px; height: 1px; background: currentColor; }
+    h1 { max-width: 680px; margin: 23px 0 20px; font-size: clamp(42px, 6vw, 72px); line-height: 1.04; letter-spacing: -.065em; }
+    h1 .accent { color: var(--accent); }
+    .intro { max-width: 590px; color: #b2bfd1; font-size: 17px; line-height: 1.8; }
+    .role-line { display: flex; align-items: center; gap: 9px; margin-top: 27px; color: var(--muted); font: 12px var(--mono); }
+    .cursor { width: 7px; height: 17px; background: var(--accent); animation: blink 1s steps(2,start) infinite; }
+    @keyframes blink { to { visibility: hidden; } }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 17px; border-radius: 9px; font-size: 13px; font-weight: 700; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button.primary { background: var(--accent); color: #09151a; }
+    .button.secondary { border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.025); }
+    .visual { position: relative; min-height: 330px; display: grid; place-items: center; }
+    .orbit { width: min(100%, 340px); aspect-ratio: 1; border: 1px solid rgba(154,183,255,.22); border-radius: 50%; position: relative; display: grid; place-items: center; }
+    .orbit:before, .orbit:after { content: ""; position: absolute; border: 1px solid rgba(120,224,195,.18); border-radius: 50%; }
+    .orbit:before { inset: 11%; }
+    .orbit:after { inset: 24%; }
+    .core { width: 105px; height: 105px; display: grid; place-items: center; border-radius: 28px; background: linear-gradient(145deg, #1d3450, #142239); border: 1px solid rgba(120,224,195,.35); box-shadow: 0 0 70px rgba(120,224,195,.13); color: var(--accent); font: 22px var(--mono); transform: rotate(-8deg); }
+    .node { position: absolute; z-index: 2; display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid var(--line); border-radius: 13px; background: #15223a; color: var(--accent-2); font: 11px var(--mono); box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+    .node.n1 { top: 7%; left: 46%; } .node.n2 { right: 1%; top: 47%; } .node.n3 { bottom: 8%; left: 23%; }
+    .float-card { position: absolute; right: -4px; bottom: 23px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 11px; background: rgba(17,26,46,.94); box-shadow: 0 15px 35px rgba(0,0,0,.22); }
+    .float-card small { display: block; color: var(--muted); font: 9px var(--mono); text-transform: uppercase; letter-spacing: .1em; }
+    .float-card strong { color: var(--accent); font: 13px var(--mono); }
+    .section { padding: 65px 0 80px; border-top: 1px solid var(--line); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .section-kicker { color: var(--accent); font: 10px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    h2 { margin: 8px 0 0; font-size: clamp(27px, 4vw, 38px); letter-spacing: -.045em; line-height: 1.15; }
+    .section-note { color: var(--muted); font-size: 13px; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .project-card { min-height: 220px; padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(145deg, rgba(21,31,53,.92), rgba(14,22,39,.8)); transition: border-color .2s, transform .2s; }
+    .project-card:hover { transform: translateY(-4px); border-color: rgba(120,224,195,.42); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; color: var(--accent); font: 10px var(--mono); }
+    .card-icon { font-size: 19px; color: var(--accent-2); }
+    .project-card h3 { margin: 27px 0 8px; font-size: 17px; letter-spacing: -.025em; }
+    .project-card p { min-height: 47px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 19px; }
+    .tag { padding: 4px 8px; border-radius: 5px; background: rgba(154,183,255,.09); color: #aebfe7; font: 9px var(--mono); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+    .about-copy { color: #b2bfd1; font-size: 14px; }
+    .about-copy p { margin: 0 0 14px; }
+    .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; align-content: start; }
+    .skill { padding: 13px 15px; border: 1px solid var(--line); border-radius: 9px; background: rgba(255,255,255,.02); color: #c5d0df; font: 11px var(--mono); }
+    footer { border-top: 1px solid var(--line); background: rgba(6,10,20,.42); }
+    .footer-inner { width: min(var(--width), calc(100% - 48px)); margin: auto; padding: 34px 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-copy { color: var(--muted); font-size: 11px; }
+    .socials { display: flex; gap: 20px; }
+    .socials a { color: #c4cfdf; font: 11px var(--mono); transition: color .2s; }
+    .socials a:hover { color: var(--accent); }
+    @media (max-width: 760px) {
+      nav, main, .footer-inner { width: min(100% - 36px, var(--width)); }
+      nav { min-height: 68px; }
+      .menu-toggle { display: inline-block; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 12px 18px 18px; flex-direction: column; align-items: stretch; gap: 4px; border-bottom: 1px solid var(--line); background: rgba(11,16,32,.98); }
+      .nav-links.show { display: flex; }
+      .nav-link { width: 100%; justify-content: space-between; }
+      .dropdown { position: static; display: none; width: 100%; margin: 3px 0 7px; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
+      .has-dropdown.open .dropdown { display: block; }
+      .hero { grid-template-columns: 1fr; gap: 22px; padding: 76px 0 60px; min-height: auto; }
+      .visual { min-height: 280px; }
+      .orbit { width: 270px; }
+      .float-card { right: 5%; bottom: 5px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 190px; }
+      .about-grid { grid-template-columns: 1fr; gap: 25px; }
+      .section { padding: 52px 0 60px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 8px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Isis Gwin home">
+        <span class="brand-mark">IG</span><span>isisgwin<span style="color:var(--accent)">.</span></span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a class="nav-link" href="#home" aria-current="page">Home</a></li>
+        <li class="has-dropdown" id="projects-menu">
+          <a class="nav-link" href="#projects" aria-haspopup="true" aria-expanded="false">Projects <span class="chevron"></span></a>
+          <div class="dropdown" aria-label="Project pages">
+            <a href="projects/customer-churn.html"><strong>Customer Churn Prediction</strong><small>CLASSIFICATION · PYTHON</small></a>
+            <a href="projects/urban-mobility.html"><strong>Urban Mobility Patterns</strong><small>GEOSPATIAL · SQL</small></a>
+            <a href="projects/sales-forecasting.html"><strong>Sales Forecasting</strong><small>TIME SERIES · ML</small></a>
+          </div>
+        </li>
+        <li><a class="nav-link" href="#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow">Data scientist · curious by design</div>
+        <h1>Making data<br>make <span class="accent">sense.</span></h1>
+        <p class="intro">I’m Isis Gwin, a data scientist who turns complex datasets into clear stories and practical decisions. I work across statistical modeling, machine learning, and thoughtful data visualization to find the signal in the noise.</p>
+        <div class="role-line"><span class="cursor"></span><span>ANALYZE&nbsp; / &nbsp;MODEL&nbsp; / &nbsp;COMMUNICATE</span></div>
+        <div class="actions">
+          <a class="button primary" href="#projects">Explore projects <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="mailto:hello@isisgwin.dev">Get in touch <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="visual" aria-label="Abstract data science illustration">
+        <div class="orbit">
+          <span class="node n1">01</span><span class="node n2">ML</span><span class="node n3">Σ</span>
+          <div class="core">{ data }</div>
+        </div>
+        <div class="float-card"><small>Currently exploring</small><strong>Responsible AI ↗</strong></div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-heading">
+        <div><div class="section-kicker">Selected work / 01—03</div><h2>Projects with purpose.</h2></div>
+        <div class="section-note">A few problems I’ve enjoyed solving.</div>
+      </div>
+      <div class="project-grid">
+        <a class="project-card" href="projects/customer-churn.html">
+          <div class="card-top"><span>01 / PREDICTIVE MODELING</span><span class="card-icon">↗</span></div>
+          <h3>Customer Churn Prediction</h3>
+          <p>Identifying at-risk customers and the behavioral signals behind retention.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span></div>
+        </a>
+        <a class="project-card" href="projects/urban-mobility.html">
+          <div class="card-top"><span>02 / GEOSPATIAL ANALYTICS</span><span class="card-icon">↗</span></div>
+          <h3>Urban Mobility Patterns</h3>
+          <p>Exploring how time, place, and infrastructure shape city movement.</p>
+          <div class="tags"><span class="tag">SQL</span><span class="tag">GeoPandas</span><span class="tag">Tableau</span></div>
+        </a>
+        <a class="project-card" href="projects/sales-forecasting.html">
+          <div class="card-top"><span>03 / TIME SERIES</span><span class="card-icon">↗</span></div>
+          <h3>Sales Forecasting</h3>
+          <p>Building interpretable forecasts to support better inventory planning.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Prophet</span><span class="tag">Pandas</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-heading">
+        <div><div class="section-kicker">A little about me / 02</div><h2>Analytical by nature.<br>Human by design.</h2></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>I enjoy the full journey from an ambiguous question to a useful answer: understanding the context, preparing the data, testing ideas, and communicating what the results actually mean.</p>
+          <p>My approach is grounded in curiosity, reproducibility, and a belief that the best model is the one that helps someone make a better decision.</p>
+        </div>
+        <div class="skills" aria-label="Tools and methods">
+          <div class="skill">Python · R</div><div class="skill">SQL · PostgreSQL</div>
+          <div class="skill">Machine Learning</div><div class="skill">Statistical Analysis</div>
+          <div class="skill">Data Visualization</div><div class="skill">Experiment Design</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="footer-inner">
+      <div><div class="brand"><span class="brand-mark">IG</span><span>isisgwin<span style="color:var(--accent)">.</span></span></div><div class="footer-copy">© <span id="year"></span> Isis Gwin. Built with curiosity.</div></div>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/your-username/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
+        <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+        <a href="mailto:hello@isisgwin.dev">EMAIL ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const menu = document.querySelector('.has-dropdown');
+    const projectLink = menu.querySelector('.nav-link');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    projectLink.addEventListener('click', (event) => {
+      if (window.matchMedia('(max-width: 760px)').matches) {
+        event.preventDefault();
+        const isOpen = menu.classList.toggle('open');
+        projectLink.setAttribute('aria-expanded', String(isOpen));
+      }
+    });
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('show');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+    document.querySelectorAll('.nav-links a:not(.has-dropdown > .nav-link)').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('show');
+        menu.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.addEventListener('click', (event) => {
+      if (!menu.contains(event.target)) {
+        menu.classList.remove('open');
+        projectLink.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+</body>
+</html>
