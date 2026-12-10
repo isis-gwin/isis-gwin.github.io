@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1020">
-  <meta name="description" content="Personal portfolio of Alex Morgan, a data scientist turning complex data into clear decisions.">
-  <title>Alex Morgan — Data Scientist</title>
+  <meta name="description" content="Personal portfolio of Isis Gwin, a data scientist turning complex data into clear decisions.">
+  <title>Isis Gwin — Data Scientist</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,8 +18,8 @@
       --text: #edf2fb;
       --muted: #9aa8bd;
       --line: rgba(177, 196, 224, .14);
-      --accent: #78e0c3;
-      --accent-2: #9ab7ff;
+      --accent: #b69cff;
+      --accent-2: #d2b9ff;
       --mono: "DM Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
       --sans: "Space Grotesk", Inter, system-ui, sans-serif;
       --width: 1080px;
@@ -29,7 +29,7 @@
     body {
       margin: 0; background:
         radial-gradient(ellipse at 80% 0%, rgba(86, 117, 183, .15), transparent 36rem),
-        radial-gradient(ellipse at 4% 35%, rgba(58, 161, 137, .08), transparent 28rem),
+        radial-gradient(ellipse at 4% 35%, rgba(137, 93, 190, .10), transparent 28rem),
         var(--bg);
       color: var(--text); font-family: var(--sans); line-height: 1.65;
     }
@@ -87,14 +87,14 @@
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
     .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 17px; border-radius: 9px; font-size: 13px; font-weight: 700; transition: transform .2s, background .2s; }
     .button:hover { transform: translateY(-2px); }
-    .button.primary { background: var(--accent); color: #09151a; }
+    .button.primary { background: var(--accent); color: #171020; }
     .button.secondary { border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.025); }
     .visual { position: relative; min-height: 330px; display: grid; place-items: center; }
-    .orbit { width: min(100%, 340px); aspect-ratio: 1; border: 1px solid rgba(154,183,255,.22); border-radius: 50%; position: relative; display: grid; place-items: center; }
-    .orbit:before, .orbit:after { content: ""; position: absolute; border: 1px solid rgba(120,224,195,.18); border-radius: 50%; }
+    .orbit { width: min(100%, 340px); aspect-ratio: 1; border: 1px solid rgba(210,185,255,.22); border-radius: 50%; position: relative; display: grid; place-items: center; }
+    .orbit:before, .orbit:after { content: ""; position: absolute; border: 1px solid rgba(182,156,255,.18); border-radius: 50%; }
     .orbit:before { inset: 11%; }
     .orbit:after { inset: 24%; }
-    .core { width: 105px; height: 105px; display: grid; place-items: center; border-radius: 28px; background: linear-gradient(145deg, #1d3450, #142239); border: 1px solid rgba(120,224,195,.35); box-shadow: 0 0 70px rgba(120,224,195,.13); color: var(--accent); font: 22px var(--mono); transform: rotate(-8deg); }
+    .core { width: 105px; height: 105px; display: grid; place-items: center; border-radius: 28px; background: linear-gradient(145deg, #1d3450, #142239); border: 1px solid rgba(182,156,255,.35); box-shadow: 0 0 70px rgba(182,156,255,.13); color: var(--accent); font: 22px var(--mono); transform: rotate(-8deg); }
     .node { position: absolute; z-index: 2; display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid var(--line); border-radius: 13px; background: #15223a; color: var(--accent-2); font: 11px var(--mono); box-shadow: 0 8px 24px rgba(0,0,0,.25); }
     .node.n1 { top: 7%; left: 46%; } .node.n2 { right: 1%; top: 47%; } .node.n3 { bottom: 8%; left: 23%; }
     .float-card { position: absolute; right: -4px; bottom: 23px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 11px; background: rgba(17,26,46,.94); box-shadow: 0 15px 35px rgba(0,0,0,.22); }
@@ -107,13 +107,13 @@
     .section-note { color: var(--muted); font-size: 13px; }
     .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
     .project-card { min-height: 220px; padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(145deg, rgba(21,31,53,.92), rgba(14,22,39,.8)); transition: border-color .2s, transform .2s; }
-    .project-card:hover { transform: translateY(-4px); border-color: rgba(120,224,195,.42); }
+    .project-card:hover { transform: translateY(-4px); border-color: rgba(182,156,255,.42); }
     .card-top { display: flex; align-items: center; justify-content: space-between; color: var(--accent); font: 10px var(--mono); }
     .card-icon { font-size: 19px; color: var(--accent-2); }
     .project-card h3 { margin: 27px 0 8px; font-size: 17px; letter-spacing: -.025em; }
     .project-card p { min-height: 47px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
     .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 19px; }
-    .tag { padding: 4px 8px; border-radius: 5px; background: rgba(154,183,255,.09); color: #aebfe7; font: 9px var(--mono); }
+    .tag { padding: 4px 8px; border-radius: 5px; background: rgba(210,185,255,.09); color: #aebfe7; font: 9px var(--mono); }
     .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
     .about-copy { color: #b2bfd1; font-size: 14px; }
     .about-copy p { margin: 0 0 14px; }
@@ -151,8 +151,8 @@
 <body>
   <div class="nav-wrap">
     <nav aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Alex Morgan home">
-        <span class="brand-mark">AM</span><span>alexmorgan<span style="color:var(--accent)">.</span></span>
+      <a class="brand" href="#home" aria-label="Isis Gwin home">
+        <span class="brand-mark">IG</span><span>isisgwin<span style="color:var(--accent)">.</span></span>
       </a>
       <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
       <ul class="nav-links">
@@ -175,11 +175,11 @@
       <div>
         <div class="eyebrow">Data scientist · curious by design</div>
         <h1>Making data<br>make <span class="accent">sense.</span></h1>
-        <p class="intro">I’m Alex Morgan, a data scientist who turns complex datasets into clear stories and practical decisions. I work across statistical modeling, machine learning, and thoughtful data visualization to find the signal in the noise.</p>
+        <p class="intro">I’m Isis Gwin, a data scientist who turns complex datasets into clear stories and practical decisions. I work across statistical modeling, machine learning, and thoughtful data visualization to find the signal in the noise.</p>
         <div class="role-line"><span class="cursor"></span><span>ANALYZE&nbsp; / &nbsp;MODEL&nbsp; / &nbsp;COMMUNICATE</span></div>
         <div class="actions">
           <a class="button primary" href="#projects">Explore projects <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="mailto:hello@alexmorgan.dev">Get in touch <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="mailto:hello@isisgwin.dev">Get in touch <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="visual" aria-label="Abstract data science illustration">
@@ -238,11 +238,11 @@
 
   <footer id="contact">
     <div class="footer-inner">
-      <div><div class="brand"><span class="brand-mark">AM</span><span>alexmorgan<span style="color:var(--accent)">.</span></span></div><div class="footer-copy">© <span id="year"></span> Alex Morgan. Built with curiosity.</div></div>
+      <div><div class="brand"><span class="brand-mark">IG</span><span>isisgwin<span style="color:var(--accent)">.</span></span></div><div class="footer-copy">© <span id="year"></span> Isis Gwin. Built with curiosity.</div></div>
       <div class="socials">
         <a href="https://www.linkedin.com/in/your-username/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
         <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-        <a href="mailto:hello@alexmorgan.dev">EMAIL ↗</a>
+        <a href="mailto:hello@isisgwin.dev">EMAIL ↗</a>
       </div>
     </div>
   </footer>
